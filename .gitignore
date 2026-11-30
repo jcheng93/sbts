@@ -1,0 +1,26 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and outputs (keep large/generated files out of git)
+data/*
+!data/.gitkeep
+outputs/
+*.pt
+*.ckpt
+
+# Paper PDF (copyrighted; share the link instead)
+*.pdf
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
