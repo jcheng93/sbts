@@ -16,6 +16,8 @@ Group replication of *Nonparametric generative modeling for time series via Schr
 
 3. Run code with `uv run`, e.g. `uv run pytest` or `uv run jupyter lab`.
    To use the environment in VS Code or Jupyter, select the `.venv` interpreter.
+4. Open `notebooks/00_environment_check.ipynb` and run all cells. Every check should pass,
+   and your environment fingerprint should match everyone else's.
 
 ## Managing dependencies
 
