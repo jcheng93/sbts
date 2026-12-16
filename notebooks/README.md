@@ -4,6 +4,20 @@
 |---|---|
 | `00_environment_check.ipynb` | Checks that your Python and package versions match the lockfile. Run it once after `uv sync`. |
 | `01_sbts_replication.ipynb` | Reproduces every table and figure in Section 5 of the paper. Shows our numbers next to the paper's. |
+| `02_sbts_stresstest.ipynb` | Finance use case: SBTS stress paths for SPX when VIX goes from below 20 to above 28. Follows `SBTS_VIX20_to_VIX30_SPX_paths.md`. |
+
+## `02_sbts_stresstest.ipynb`
+
+Generates joint (SPX, VIX) paths for a 22-day volatility shock with `sbts.sampler.simulate` (quartic kernel, Markov order 1).
+SBTS is trained on 1990–2018. The notebook then checks how well the generated paths match the realized 2019–2025 event windows. It compares SBTS against two baselines: replay of the training windows, and a model that shuffles daily moves across training windows. The checks cover:
+- per-day KS distance;
+- calibration of the daily bands (PIT values and coverage);
+- path features: drawdown, realized vol, VIX spike timing, and SPX–VIX correlation;
+- whole-path energy scores;
+- a bandwidth sweep showing the trade-off between effective sample size and path fidelity.
+
+Needs `data/VIX_History.csv` (Cboe). SPX comes from yfinance on the first run and is cached in `data/`.
+A full run takes about 2 minutes.
 
 ## `01_sbts_replication.ipynb`
 
